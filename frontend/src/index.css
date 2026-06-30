@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@theme {
+  /* ── Primary: Deep Crimson #7B1113 ── */
+  --color-primary-50:  #fff0f0;
+  --color-primary-100: #ffd7d8;
+  --color-primary-200: #ffacad;
+  --color-primary-300: #f57275;
+  --color-primary-400: #e03a3d;
+  --color-primary-500: #c01416; /* vivid crimson – text on light */
+  --color-primary-600: #7b1113; /* THE brand colour */
+  --color-primary-700: #5e0d0f;
+  --color-primary-800: #3d0809;
+  --color-primary-900: #260506;
+
+  --color-accent-500: #06b6d4; /* Cyan */
+  --color-accent-400: #22d3ee;
+
+  --font-sans:    "DM Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "DM Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --color-surface:       rgba(255, 255, 255, 0.72);
+  --color-surface-hover: rgba(255, 255, 255, 0.95);
+  --color-background:    #f1f5f9;
+
+  --color-textPrimary:   #1e293b;
+  --color-textSecondary: #64748b;
+  --color-borderLight:   rgba(15, 23, 42, 0.08);
+  --color-borderGlow:    rgba(123, 17, 19, 0.2);
+
+  --glass-bg:     rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: rgba(0, 0, 0, 0.06);
+  --glass-blur:   24px;
+
+  /* Semantic accent colours used throughout the app */
+  --color-info:    #7b1113;   /* crimson – primary actions  */
+  --color-success: #10b981;   /* emerald – positive values  */
+  --color-warn:    #f59e0b;   /* amber   – warnings (dark text on it, OK) */
+  --color-danger:  #ef4444;   /* red     – errors / delete  */
+  --color-fuel:    #0ea5e9;   /* sky     – fuel logs        */
+  --color-wrench:  #7b1113;   /* primary  – breakdowns       */
+}
+
+.dark {
+  --color-surface:       rgba(15, 23, 42, 0.50);
+  --color-surface-hover: rgba(30, 41, 59, 0.70);
+  --color-background:    #020617;
+
+  --color-textPrimary:   #f1f5f9;
+  --color-textSecondary: #94a3b8;
+  --color-borderLight:   rgba(148, 163, 184, 0.10);
+  --color-borderGlow:    rgba(123, 17, 19, 0.35);
+
+  --glass-bg:     rgba(15, 23, 42, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: rgba(0, 0, 0, 0.55);
+  --glass-blur:   24px;
+}
+
+/* ── Google Fonts ── */
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-textPrimary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 10% 60%, rgba(123,17,19,0.06), transparent),
+      radial-gradient(ellipse 50% 35% at 90% 20%, rgba(6,182,212,0.05), transparent);
+    background-attachment: fixed;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--color-textPrimary);
+  }
+
+  p { color: var(--color-textSecondary); }
+
+  a { color: var(--color-primary-500); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+@layer components {
+
+  /* ── Glass Panel ── */
+  .glass-panel {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 24px -4px var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+  .glass-panel:hover {
+    box-shadow: 0 8px 32px -4px var(--glass-shadow);
+  }
+
+  /* ── Glass Modal ── */
+  .glass-modal {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid var(--color-borderGlow);
+    box-shadow:
+      0 25px 60px -12px rgba(0,0,0,0.25),
+      0 0 0 1px rgba(123,17,19,0.08);
+    border-radius: 1.25rem;
+    overflow: hidden;
+  }
+
+  /* ── Inputs ── */
+  .glass-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-borderLight);
+    background-color: rgba(255,255,255,0.85);
+    color: var(--color-textPrimary);
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    transition: all 0.2s ease;
+  }
+  .dark .glass-input {
+    background-color: rgba(255,255,255,0.04);
+    border-color: rgba(148,163,184,0.15);
+  }
+  .glass-input:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px rgba(123,17,19,0.15);
+    background-color: #ffffff;
+  }
+  .dark .glass-input:focus {
+    background-color: rgba(0,0,0,0.35);
+    box-shadow: 0 0 0 3px rgba(123,17,19,0.25);
+  }
+  .glass-input::placeholder { color: var(--color-textSecondary); opacity: 0.6; }
+
+  .form-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    color: var(--color-textSecondary);
+    margin-bottom: 0.375rem;
+    letter-spacing: 0;
+  }
+
+  /* ── Dense Data Tables ── */
+  .dense-table {
+    width: 100%;
+    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .dense-table th {
+    background-color: rgba(123,17,19,0.03);
+    border-bottom: 1px solid var(--color-borderLight);
+    border-right: 1px solid var(--color-borderLight);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-textSecondary);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .dark .dense-table th { background-color: rgba(255,255,255,0.02); }
+  .dense-table th:last-child { border-right: none; }
+  .dense-table th:first-child, .dense-table td:first-child { border-radius: 0; }
+  .dense-table th:last-child, .dense-table td:last-child { border-radius: 0; }
+  .dense-table td {
+    border-bottom: 1px solid var(--color-borderLight);
+    border-right: 1px solid var(--color-borderLight);
+    transition: background-color 0.15s;
+    font-size: 12px;
+  }
+  .dense-table td:last-child { border-right: none; }
+  .dense-table tbody tr:last-child td { border-bottom: none; }
+  .dense-table tbody tr:hover td { background-color: rgba(123,17,19,0.03); }
+
+  /* ── Modal Backdrop ── */
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-colors duration-300;
+    background-color: rgba(15, 23, 42, 0.45);
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-500));
+    color: #ffffff;
+    border: 1px solid var(--color-primary-400);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px -3px rgba(123,17,19,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+    @apply hover:shadow-[0_4px_20px_rgba(123,17,19,0.55)] hover:brightness-110 active:scale-95 transition-all duration-200 px-5 py-2.5 flex items-center justify-center gap-2 cursor-pointer;
+  }
+
+  .btn-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-textPrimary);
+    border: 1px solid var(--color-borderLight);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    @apply hover:bg-[var(--color-surface-hover)] hover:border-[var(--color-textSecondary)]/30 active:scale-95 transition-all duration-200 px-5 py-2.5 flex items-center justify-center gap-2 cursor-pointer;
+  }
+
+  /* ── Accent chip helpers ── */
+  .chip-crimson  { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-50 text-primary-600 border border-primary-200 dark:bg-primary-500/10 dark:text-primary-300 dark:border-primary-500/20; }
+  .chip-sky     { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/20; }
+  .chip-emerald { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20; }
+  .chip-primary  { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-200 dark:bg-primary-500/10 dark:text-primary-300 dark:border-primary-500/20; }
+  .chip-rose    { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/20; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.45); }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: white !important;
+  }
+}
